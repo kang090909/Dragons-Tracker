@@ -1,0 +1,22 @@
+{
+  "name": "NC Dragons — MLB Franchise Tracker",
+  "short_name": "MLB Tracker",
+  "description": "MLB The Show 26 Franchise Mode Archive & Stats Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#041E42",
+  "theme_color": "#041E42",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

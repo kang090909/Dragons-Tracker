@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="MLB Tracker" />
+  <meta name="theme-color" content="#041E42" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>MLB The Show 26 — NC Dragons Franchise Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Modern Official MLB.com Style Header -->
+    <header class="mlb-header">
+      <div class="mlb-topbar">
+        <div class="mlb-topbar-inner">
+          <div class="brand-cluster" id="brandHomeBtn">
+            <div class="mlb-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 40" width="40" height="25">
+                <rect x="1" y="1" width="62" height="38" rx="6" fill="#041E42" stroke="#FFFFFF" stroke-width="2" />
+                <path d="M32 2 H57 A5 5 0 0 1 62 7 V33 A5 5 0 0 1 57 38 H32 Z" fill="#BF0D3E" />
+                <circle cx="32" cy="20" r="10" fill="#FFFFFF" />
+                <path d="M26.5 12.5 C29.5 16 29.5 24 26.5 27.5" fill="none" stroke="#BF0D3E" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M37.5 12.5 C34.5 16 34.5 24 37.5 27.5" fill="none" stroke="#BF0D3E" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="brand-titles">
+              <span class="brand-team" id="headerTeamName">NC DRAGONS</span>
+              <span class="brand-divider"></span>
+              <span class="brand-league" id="headerGameVersion">MLB THE SHOW 26</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div class="global-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input type="text" id="globalPlayerSearch" placeholder="Search players..." autocomplete="off" />
+              <div id="globalSearchDropdown" class="search-dropdown hidden"></div>
+            </div>
+
+            <button class="btn-mlb-red hidden" id="openSeasonWizardBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span id="addSeasonBtnLabel">Add Season</span>
+            </button>
+
+            <button class="header-icon-btn" id="openSettingsBtn" title="Settings">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span id="settingsBtnLabel">Settings</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisp White MLB.com Secondary Navigation Bar -->
+      <div class="mlb-subnav">
+        <div class="mlb-subnav-inner">
+          <nav class="mlb-nav" id="mainNav" aria-label="Main navigation">
+            <button class="nav-tab active" data-tab="hub" data-i18n="nav_hub">Overview</button>
+            <button class="nav-tab" data-tab="team" data-i18n="nav_team">Team &amp; OVR</button>
+            <button class="nav-tab" data-tab="awards" data-i18n="nav_awards">Awards</button>
+            <button class="nav-tab" data-tab="single" data-i18n="nav_single">Single Season</button>
+            <button class="nav-tab" data-tab="career" data-i18n="nav_career">Career</button>
+            <button class="nav-tab" data-tab="players" data-i18n="nav_players">Players</button>
+            <button class="nav-tab" data-tab="hof" data-i18n="nav_hof">Hall of Fame</button>
+            <button class="nav-tab" data-tab="history" data-i18n="nav_history">WS &amp; Draft</button>
+            <button class="nav-tab" data-tab="import" data-i18n="nav_import">Import &amp; Data</button>
+          </nav>
+
+          <div class="subnav-status">
+            <div class="ribbon-rings" id="ribbonRings"></div>
+            <button type="button" class="sync-pill hidden" id="cloudSyncPill" title="Cloud Sync">
+              <svg class="ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+              </svg>
+              <span id="cloudSyncPillText">Synced</span>
+            </button>
+            <button type="button" class="mode-pill view" id="modeIndicatorPill" title="Click to toggle View / Edit Mode">
+              <span class="mode-dot"></span>
+              <span id="modeIndicatorText">View Mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Page Content -->
+    <main class="main-container" id="mainContent"></main>
+  </div>
+
+  <!-- Slide-Over Player Bio & Trophy Drawer -->
+  <div id="playerDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="playerDrawer" class="player-drawer hidden" aria-hidden="true">
+    <div id="playerDrawerContent"></div>
+  </aside>
+
+  <!-- Generic Modal Container -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Shared Player Autocomplete Datalists -->
+  <datalist id="allPlayersDatalist"></datalist>
+  <datalist id="batterPlayersDatalist"></datalist>
+  <datalist id="pitcherPlayersDatalist"></datalist>
+
+  <script src="i18n.js"></script>
+  <script src="data-schema.js"></script>
+  <script src="parser.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="bridge.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => { reg.update(); }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
